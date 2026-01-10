@@ -32,3 +32,17 @@ export const getRecommendations = async (title, type) => {
     throw error;
   }
 };
+
+export const getSuggestions = async (query, type) => {
+  if (!query) return [];
+
+  try {
+    const response = await axios.get(`${API_URL}/api/suggestions`, {
+      params: { query, type },
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching suggestions:", error);
+    return [];
+  }
+};
